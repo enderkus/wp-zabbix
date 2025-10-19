@@ -10,6 +10,31 @@ zabbix_export:
       groups:
         - name: Templates/Applications
       items:
+        - uuid: 4587d1ecb68d468b9f02d80d50f347e3
+          name: 'Cron: Disabled'
+          type: DEPENDENT
+          key: wordpress.cron.disabled
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.cron.cron_disabled
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: e0902c4595414827b6f55941867f0a62
+          name: 'Cron: Next Run In Seconds'
+          type: DEPENDENT
+          key: wordpress.cron.next_run_seconds
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.cron.next_run_in_seconds
+          master_item:
+            key: wordpress.get.metrics
         - uuid: 3ca0844d86f34ad2858c5ad3a133be85
           name: 'Cron: Stuck Jobs'
           type: DEPENDENT
@@ -51,6 +76,58 @@ zabbix_export:
                 - $.database.database_size_mb
           master_item:
             key: wordpress.get.metrics
+        - uuid: 642ae84659cc491a8eb3d1b76acf6f4e
+          name: 'Database: Table Count'
+          type: DEPENDENT
+          key: wordpress.database.table_count
+          delay: '0'
+          units: tables
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.database.table_count
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: cc8325ecc209412b8dfe56ec98a8ac89
+          name: 'WordPress: Debug Mode Enabled'
+          type: DEPENDENT
+          key: wordpress.debug_mode
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wordpress.debug_mode
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: e17dbc56978d408e8ccd96e559431bd6
+          name: 'Disk: Free Space'
+          type: DEPENDENT
+          key: wordpress.disk.free_space_gb
+          delay: '0'
+          value_type: FLOAT
+          units: GB
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.disk.disk_free_space_gb
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 1c3b18df27a54f98b38d220b49e72f69
+          name: 'Disk: Upload Directory Size'
+          type: DEPENDENT
+          key: wordpress.disk.upload_dir_size_mb
+          delay: '0'
+          value_type: FLOAT
+          units: MB
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.disk.upload_dir_size_mb
+          master_item:
+            key: wordpress.get.metrics
         - uuid: e1b50a361608408492f369c36f72d91e
           name: 'Disk: Usage Percent'
           type: DEPENDENT
@@ -77,6 +154,33 @@ zabbix_export:
               priority: WARNING
               description: 'Disk usage is over 85%'
               manual_close: 'YES'
+        - uuid: befb5883755c473386e4f9f5ed5c1567
+          name: 'Errors: Debug Log Exists'
+          type: DEPENDENT
+          key: wordpress.errors.debug_log_exists
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.errors.debug_log_exists
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 45fd7c7952cd4327acb290ba0deb74d3
+          name: 'Errors: Debug Log Size'
+          type: DEPENDENT
+          key: wordpress.errors.debug_log_size_mb
+          delay: '0'
+          value_type: FLOAT
+          units: MB
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.errors.debug_log_size_mb
+          master_item:
+            key: wordpress.get.metrics
         - uuid: 23eb2589d01b4b05a28e4468329d937d
           name: 'Errors: Fatal Count'
           type: DEPENDENT
@@ -95,6 +199,17 @@ zabbix_export:
               priority: HIGH
               description: 'Fatal PHP errors detected'
               manual_close: 'YES'
+        - uuid: 7ca200dd618b422b93cda5be447471ac
+          name: 'Errors: Warning Count'
+          type: DEPENDENT
+          key: wordpress.errors.warning
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.errors.warning_errors_count
+          master_item:
+            key: wordpress.get.metrics
         - uuid: b3dac6058875447ebef89da7d444fc1c
           name: 'Get WordPress Metrics'
           type: HTTP_AGENT
@@ -131,6 +246,158 @@ zabbix_export:
               name: 'WordPress core update available'
               priority: HIGH
               manual_close: 'YES'
+        - uuid: 486d043e9baa45968ab6dd4a11afd0cc
+          name: 'WordPress: Is Multisite'
+          type: DEPENDENT
+          key: wordpress.is_multisite
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wordpress.is_multisite
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: be842ffae72c4172a730f2af4856b530
+          name: 'WordPress: Max Memory Limit'
+          type: DEPENDENT
+          key: wordpress.max_memory_limit
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wordpress.max_memory_limit
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 36e372835dc5489dafd7136b9ce2596f
+          name: 'WordPress: Memory Limit'
+          type: DEPENDENT
+          key: wordpress.memory_limit
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wordpress.memory_limit
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 6b63443008cd41a0af000ca810b44a7a
+          name: 'Performance: Load Average 1min'
+          type: DEPENDENT
+          key: wordpress.performance.load_1min
+          delay: '0'
+          value_type: FLOAT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.performance.load_average.1min
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: e7cd94577b7d468ab30f5e23082ae533
+          name: 'Performance: Load Average 5min'
+          type: DEPENDENT
+          key: wordpress.performance.load_5min
+          delay: '0'
+          value_type: FLOAT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.performance.load_average.5min
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 4990118ba5ff4ea8a270a3c50ecfcfaa
+          name: 'Performance: Load Average 15min'
+          type: DEPENDENT
+          key: wordpress.performance.load_15min
+          delay: '0'
+          value_type: FLOAT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.performance.load_average.15min
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 4c73e59fdeb84b5896dd1ce8d72549d9
+          name: 'Performance: Memory Peak'
+          type: DEPENDENT
+          key: wordpress.performance.memory_peak_mb
+          delay: '0'
+          value_type: FLOAT
+          units: MB
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.performance.memory_peak_mb
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: cb4013a9489d481d979bec4e5026531e
+          name: 'Performance: Memory Usage'
+          type: DEPENDENT
+          key: wordpress.performance.memory_usage_mb
+          delay: '0'
+          value_type: FLOAT
+          units: MB
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.performance.memory_usage_mb
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 0cfde554ad7745bf830254060df1f854
+          name: 'PHP: Max Execution Time'
+          type: DEPENDENT
+          key: wordpress.php.max_execution_time
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.php.max_execution_time
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: d4ee88c9b89842719ade9aac891c4fa9
+          name: 'PHP: Memory Limit'
+          type: DEPENDENT
+          key: wordpress.php.memory_limit
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.php.memory_limit
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 8642c091115c4632a7df75413a786ada
+          name: 'PHP: Post Max Size'
+          type: DEPENDENT
+          key: wordpress.php.post_max_size
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.php.post_max_size
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: fd632dedfb424aeb83eb94268244c110
+          name: 'PHP: Upload Max Filesize'
+          type: DEPENDENT
+          key: wordpress.php.upload_max_filesize
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.php.upload_max_filesize
+          master_item:
+            key: wordpress.get.metrics
         - uuid: d089a91619024370a019d46a1d60f8d0
           name: 'PHP: Version'
           type: DEPENDENT
@@ -142,6 +409,40 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.php.version
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: cdcfe188a3954180920fdc1529960ecd
+          name: 'Plugins: Active Count'
+          type: DEPENDENT
+          key: wordpress.plugins.active
+          delay: '0'
+          units: plugins
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.plugins.active
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 94a58e439e5649b98b8992d222ce951f
+          name: 'Plugins: Inactive Count'
+          type: DEPENDENT
+          key: wordpress.plugins.inactive
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.plugins.inactive
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 367af75226d04ba39ee2ffa7a4f849e9
+          name: 'Plugins: Total Count'
+          type: DEPENDENT
+          key: wordpress.plugins.total
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.plugins.total
           master_item:
             key: wordpress.get.metrics
         - uuid: 8e1e23ee45bf489183a7a347c856ae71
@@ -192,6 +493,81 @@ zabbix_export:
               priority: AVERAGE
               description: 'Over 10 failed login attempts in the last hour'
               manual_close: 'YES'
+        - uuid: 99e213b7a8b845d9903dcd98e561a1a0
+          name: 'Security: Failed Logins (Week)'
+          type: DEPENDENT
+          key: wordpress.security.failed_logins_week
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.failed_logins_last_week
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 8e158a7cc0ec4563bd6a9206e4e93754
+          name: 'Security: File Edit Disabled'
+          type: DEPENDENT
+          key: wordpress.security.file_edit_disabled
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.file_edit_disabled
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 31cd69319dea4988aa7ce1cbec1648e5
+          name: 'Security: Last Failed IP'
+          type: DEPENDENT
+          key: wordpress.security.last_failed_ip
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.last_failed_ip
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: c6743689c5744dfc8974c4f2eec89324
+          name: 'Security: Last Failed Username'
+          type: DEPENDENT
+          key: wordpress.security.last_failed_username
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.last_failed_username
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: fefb1de684214add9ffc97c269fabf55
+          name: 'Security: Top Attacked Count'
+          type: DEPENDENT
+          key: wordpress.security.top_attacked_count
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.top_attacked_count
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 7beff5ec72d14e1dadd275cf300a1aa1
+          name: 'Security: Top Attacked Username'
+          type: DEPENDENT
+          key: wordpress.security.top_attacked_username
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.top_attacked_username
+          master_item:
+            key: wordpress.get.metrics
         - uuid: 28b82ffbc822445cbfee4ed95fdadeff
           name: 'Security: Unique IPs'
           type: DEPENDENT
@@ -210,6 +586,60 @@ zabbix_export:
               priority: HIGH
               description: 'Attack from more than 5 different IP addresses'
               manual_close: 'YES'
+        - uuid: c5ce2e65abbd416b92a3e6f0e1f36f78
+          name: 'Security: XML-RPC Enabled'
+          type: DEPENDENT
+          key: wordpress.security.xmlrpc_enabled
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.security.xml_rpc_enabled
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 213e64d03d5c4ceb824e28d35597c943
+          name: 'Site: HTTPS Enabled'
+          type: DEPENDENT
+          key: wordpress.site.https_enabled
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.site.https_enabled
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: 976f9d1aaae84c3b97c47e21ad828c1c
+          name: 'Site: Name'
+          type: DEPENDENT
+          key: wordpress.site.name
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.site.name
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: d2516c8d4c614f81b5faf0c7a80d6442
+          name: 'Site: URL'
+          type: DEPENDENT
+          key: wordpress.site.url
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.site.url
+          master_item:
+            key: wordpress.get.metrics
         - uuid: 4c043d78945541b78d93452c405aa36e
           name: 'SSL: Days Until Expiry'
           type: DEPENDENT
@@ -235,6 +665,47 @@ zabbix_export:
               priority: HIGH
               description: 'Your SSL certificate expires in 7 days!'
               manual_close: 'YES'
+        - uuid: 6c647fabd37a400a9376338770f84206
+          name: 'SSL: Enabled'
+          type: DEPENDENT
+          key: wordpress.ssl.enabled
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.ssl.ssl_enabled
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: ca2624c6ded54df0b598f862a2488ea7
+          name: 'SSL: Expired Status'
+          type: DEPENDENT
+          key: wordpress.ssl.expired
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.ssl.certificate_expired
+            - type: BOOL_TO_DECIMAL
+              parameters:
+                - ''
+          master_item:
+            key: wordpress.get.metrics
+        - uuid: e66c034ae000478caa611ce0c438a78f
+          name: 'SSL: Certificate Issuer'
+          type: DEPENDENT
+          key: wordpress.ssl.issuer
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.ssl.certificate_issuer
+          master_item:
+            key: wordpress.get.metrics
         - uuid: 85ae9b7a3fc74e89b74653b8a9625f00
           name: 'WordPress: Plugin Updates'
           type: DEPENDENT
