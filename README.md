@@ -228,9 +228,9 @@ Host → Macros → Inherited and host macros
 
 ### Alternative: Manual Setup (Without Template)
 
-If you prefer manual configuration, see [ZABBIX-SETUP.md](ZABBIX-SETUP.md) for detailed step-by-step instructions.
+If you prefer manual configuration, follow these basic steps:
 
-**Basic Manual Setup:**
+**Manual Setup:**
 
 1. In Zabbix, go to **Configuration** → **Hosts**
 2. Select your WordPress host → **Items** → **Create item**
@@ -328,13 +328,10 @@ wp-zabbix/
 ├── assets/
 │   └── admin.css                              # Admin panel styles
 ├── uninstall.php                              # Clean uninstall handler
-├── zabbix_wordpress_http_template.yaml        # ⭐ Zabbix 6.0+ Template (YAML)
-├── zabbix-template.xml                        # Zabbix 5.x Template (XML)
-├── README.md                                  # Main documentation
-├── INSTALLATION-GUIDE.md                      # WordPress installation guide
-├── ZABBIX-SETUP.md                            # Zabbix manual setup (detailed)
-├── ZABBIX-TEMPLATE-OLUSTURMA.md               # Template creation guide (Turkish)
-└── LICENSE                                    # GPL v2 license
+├── zabbix_wordpress_http_template.yaml        # ⭐ Zabbix template (ready to import)
+├── README.md                                  # Complete documentation
+├── LICENSE                                    # GPL v2 license
+└── .gitignore                                 # Git ignore rules
 ```
 
 ### Adding Custom Metrics
@@ -367,9 +364,9 @@ $metrics['custom'] = $this->get_custom_metrics();
 
 #### Failed Login Tracking Not Working
 1. **Deactivate and reactivate** the plugin (this creates database table)
-2. Verify table exists: `wp_zabbix_failed_logins`
-3. Check if WordPress login hooks are functioning
-4. See [INSTALLATION-GUIDE.md](INSTALLATION-GUIDE.md) for detailed troubleshooting
+2. Verify table exists in database: `wp_zabbix_failed_logins`
+3. Check WordPress login hooks are functioning
+4. Try manual table creation if needed (check plugin activation logs)
 
 ### Zabbix Issues
 
@@ -426,11 +423,8 @@ This project is licensed under the GPL v2 or later. See the [LICENSE](LICENSE) f
 
 ## 📚 Documentation
 
-- 📖 **README.md** - Main documentation (this file)
-- 📦 **INSTALLATION-GUIDE.md** - WordPress plugin installation & troubleshooting
-- ⚙️ **ZABBIX-SETUP.md** - Manual Zabbix configuration (step-by-step)
-- 🎨 **ZABBIX-TEMPLATE-OLUSTURMA.md** - Template creation guide (Turkish)
-- 📊 **zabbix_wordpress_http_template.yaml** - Ready-to-use Zabbix template
+- 📖 **README.md** - Complete documentation (installation, usage, configuration)
+- 📊 **zabbix_wordpress_http_template.yaml** - Ready-to-import Zabbix template
 
 ## 💬 Support
 
